@@ -74,7 +74,7 @@
 
 - `delete/user(uid: number)`
 
-### `/comment` 下的API
+### `/comment/` 下的API
 
 定义在 `src/main/java/icu/shishc/controller/CommentController.java` 中。
 
