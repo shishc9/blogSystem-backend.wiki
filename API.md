@@ -38,7 +38,8 @@
 
 定义在 `src/main/java/icu/shishc/controller/BlogController.java` 中。
 
-- ``获取博客广场 GET /blog/square``
+- ``GET /blog/square``
+  获取博客广场
 
   | name      | description           |
   | --------- | --------------------- |
@@ -49,31 +50,34 @@
 
   ```json
   {
-   	"code": 200,
-  	"msg": "success",
-  	"data": {
-          ...数据列表
-  	}
+      "code": 200,
+      "msg": "success",
+      "data": {
+          ...
+      }
   }
   ```
 
   
 
-- `获取某一用户的博客列表 GET /blog/u/{userId}`
+- `GET /blog/u/{userId}`
+  获取某一用户的博客列表
 
   | name         | description |
   | ------------ | ----------- |
   | page: int    | default = 1 |
   | size: int    | default = 5 |
-  | userId: long | 用户ID      |
+  | userId: int | 用户ID      |
 
-- `通过标题查找博客 GET /blog/{title}`
+- `GET /blog/{title}`
+  通过标题查找博客
 
   | name          | dscp     |
   | ------------- | -------- |
   | title: string | 博客标题 |
 
-- `获取某一用户的某种状态的博客 GET /blog/u/{userId}/{status}`
+- `GET /blog/u/{userId}/{status}`
+  获取某一用户的某种状态的博客
 
   | name         | dscp                                 |
   | ------------ | ------------------------------------ |
@@ -82,21 +86,24 @@
   | userId: long | 用户ID                               |
   | status: int  | 0: PUBLIC,  1:PRIVATE,  ELSE:ILLEGAL |
 
-- `获取某用户某篇博客的上一篇博客 GET /blog/u/{userId}/{bid}/previous`
+- `GET /blog/u/{userId}/{bid}/previous`
+  获取某用户某篇博客的上一篇博客
 
   | name   | dscp   |
   | ------ | ------ |
   | bid    | 博客ID |
   | userId | 用户ID |
 
-- `获取某用户某篇博客的下一篇博客 GET /blog/u/{userId}/{bid}/next`
+- `GET /blog/u/{userId}/{bid}/next`
+  获取某用户某篇博客的下一篇博客
 
   | name         | dscp   |
   | ------------ | ------ |
   | bid: long    | 博客ID |
   | userId: long | 用户ID |
 
-- `发布一篇博客 POST /blog/add `
+- `POST /blog/add`
+  发布一篇博客
 
   > 这个接口的参数是一个实体Blog，下面是字段具体含义
 
@@ -107,7 +114,8 @@
   | content: String | 博客内容                        |
   | blogStatus      | 博客状态? "PUBLIC" \| "PRIVATE" |
 
-- `更新一篇博客 POST /blog/update`
+- `POST /blog/update`
+  更新一篇博客
 
   > 这个接口的参数是一个实体Blog，下面是字段具体含义
 
@@ -118,7 +126,8 @@
   | content: String | 博客内容                        |
   | blogStatus      | 博客状态? "PUBLIC" \| "PRIVATE" |
 
-- `删除一篇博客 GET /blog/delete`
+- `GET /blog/delete`
+  删除一篇博客
 
   | name | dscp           |
   | ---- | -------------- |
