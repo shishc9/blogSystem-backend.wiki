@@ -18,23 +18,20 @@
 
 - `error`
 
-### `/test/` 下的API
+### `/test/` 下的API  【已更新】
 
 定义在 `src/main/java/icu/shishc/controller/MyTestController.java` 中。
 
-- `GET returnString`
+- `GET /test/returnString` 	返回一个字符串
 
-- `GET testString(s: string)`
+- `GET /test/testString(s: string)`     接收一个字符串
 
-- `GET testBlog`
+- `GET /test/testBlog`     返回一个blog
 
-- `POST testBody(s: string)`
+- `GET /test/test404`     返回一个JSON(404， "hello404");
 
-- `GET test404`
 
-- `GET test-mydto`
-
-### `/blog/` 下的API
+### `/blog/` 下的API  【已更新】
 
 定义在 `src/main/java/icu/shishc/controller/BlogController.java` 中。
 
