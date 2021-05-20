@@ -3,12 +3,19 @@
 ### 权限分配【待补全】
 
 - 博客系统
+  - 查找博客：所有人
   - 添加/更改/删除博客: blogger
   - 删除博客: admin
 - 用户系统
+  - 查找用户：所有人
   - 添加用户：所有人
   - 更改/删除用户: admin
-- 
+- 评论系统
+  - 添加/删除评论：blogger
+  - 删除评论：admin
+  - 查找某个博客评论：所有人
+- 点赞系统
+  - 点赞/取消点赞：blogger
 
 ### 各种场景下返回的JSON
 
@@ -182,19 +189,54 @@
 
 
 
-### `/` 下的API
+### `/` 下的API【已更新】
 
 定义在 `src/main/java/icu/shishc/controller/LoginController.java` 中。
 
-- `login(username: string, pwd: string)`
+- `POST login`
 
-- `GET index`
+  > 权限级别：anon所有人
 
-- `logout`
+  用户登录
 
-- `GET noAuth`
+  | name             | dscp   |
+  | ---------------- | ------ |
+  | username: String | 用户名 |
+  | pwd: String      | 密码   |
 
-- `register{username: string, password: string, userIdentity: "TOURIST" | "BLOGGER", age: number, gender: string, hobby: string, email: string}`
+- `GET logout`
+
+  > 权限级别：authc认证
+
+  用户登出
+
+  | name【该方法无参数】 | dscp |
+  | -------------------- | ---- |
+
+- `GET noauth`
+
+  > 权限级别：anon所有人
+
+  未授权页面
+
+  | name【该方法无参数】 | dpsc |
+  | -------------------- | ---- |
+
+- `POST join`
+
+  > 权限级别：所有人
+
+  注册用户
+  
+  | name               | dscp                                               |
+  | ------------------ | -------------------------------------------------- |
+  | username: String   | 用户名                                             |
+  | pwd: String        | 密码                                               |
+  | userIdentity: Enum | 用户身份【默认是blogger】【BLOGGER：0， ADMIN：1】 |
+  | age: int           | 年龄                                               |
+  | gender: String     | 性别                                               |
+  | email: String      | 邮箱                                               |
+  
 
 定义在 `src/main/java/icu/shishc/controller/MyErrorController.java` 中。
 
@@ -220,7 +262,7 @@
 
   > 返回一个JSON(404, "hello404");
 
-### `/blog/` 下的API  【已更新】
+### `/blogs/` 下的API  【已更新】
 
 定义在 `src/main/java/icu/shishc/controller/BlogController.java` 中。
 
@@ -338,7 +380,7 @@
   | ---- | -------------- |
   | bid  | 要删除的博客id |
 
-### `/user/` 下的API【已更新】
+### `/users/` 下的API【已更新】
 
 定义在 `src/main/java/icu/shishc/controller/UserController.java` 中。
 
@@ -371,12 +413,67 @@
   | ------------ | -------------- |
   | userid: Long | 待删除的用户id |
 
-### `/comment/` 下的API
+### `/comments/` 下的API【已更新】
 
 定义在 `src/main/java/icu/shishc/controller/CommentController.java` 中。
 
-- `GET get/message`
+- `GET /comments/{bid}`
 
-- `GET get/by-id(bid: number)`
+  > 权限级别：所有人
 
-- `POST add{blogId: number, username: string, email: string, content: string, parentCommentId: number}`
+  获取某一篇博客的评论
+
+  | name      | dscp   |
+  | --------- | ------ |
+  | bid: Long | 博客id |
+
+- `POST /comments/comment`
+
+  > 权限级别：blogger
+
+  发布评论 【参数为评论实体】
+
+  | name                  | dscp                                                         |
+  | --------------------- | ------------------------------------------------------------ |
+  | blogId: Long          | 评论所属博客id                                               |
+  | username: String      | 评论发布者id                                                 |
+  | content: String       | 评论内容                                                     |
+  | parentCommentId: Long | 评论所属的评论ID【一级评论该字段为0，二级及一下评论为所属评论的ID】 |
+
+- `DELETE /comments/comment`
+
+  > 权限级别：blogger、admin
+
+  删除评论【删除评论同时也会删除其所有附属评论】
+
+  | name      | dscp           |
+  | --------- | -------------- |
+  | cid: Long | 待删除的评论id |
+
+### /likes/下的API【已更新】
+
+定义在`src/main/java/icu/shishc/controller/LikeController.java`中。
+
+- `POST /likes/like`
+
+  > 权限级别：blogger
+
+  点赞
+
+  | name      | dscp             |
+  | --------- | ---------------- |
+  | bid: Long | 点赞博客的博客id |
+  | uid: Long | 点赞人的用户id   |
+
+- `DELETE /likes/like`
+
+  > 权限级别：blogger
+
+  取消点赞
+
+  | name      | dscp             |
+  | --------- | ---------------- |
+  | bid: Long | 取消点赞的博客id |
+  | uid: Long | 用户id           |
+
+  
