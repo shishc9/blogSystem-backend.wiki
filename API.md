@@ -236,7 +236,6 @@
   | age: int           | 年龄                                               |
   | gender: String     | 性别                                               |
   | email: String      | 邮箱                                               |
-  
 
 定义在 `src/main/java/icu/shishc/controller/MyErrorController.java` 中。
 
@@ -400,11 +399,10 @@
   | ---------------- | ---------------------------------------------- |
   | userId: Long     | 用户id【数据库中永远不变】，用来查找用户的字段 |
   | username: String | 修改后的用户名                                 |
-  | pwd: String      | 修改后的密码                                   |
   | age: int         | 修改后的年龄                                   |
   | gender: String   | 修改后的性别                                   |
   | email: String    | 修改后的邮箱                                   |
-
+  
 - `DELETE /users/user`
 
   删除用户
@@ -412,6 +410,24 @@
   | name         | dscp           |
   | ------------ | -------------- |
   | userid: Long | 待删除的用户id |
+
+- `GET /users/management`
+
+  > 权限级别：admin
+
+  管理用户：获取所有用户
+
+- `PUT /users/pass_change`
+
+  > 权限级别：admin，blogger
+
+  修改密码
+
+  | name                | dscp           |
+  | ------------------- | -------------- |
+  | oldPassword: String | 旧密码         |
+  | userId: Long        | 修改密码用户id |
+  | newPassword: String | 新密码         |
 
 ### `/comments/` 下的API【已更新】
 
