@@ -1,195 +1,6 @@
 待补全。
 
-### 权限分配【待补全】
-
-- 博客系统
-  - 查找博客：所有人
-  - 添加/更改/删除博客: blogger
-  - 删除博客: admin
-- 用户系统
-  - 查找用户：所有人
-  - 添加用户：所有人
-  - 更改/删除用户: admin
-- 评论系统
-  - 添加/删除评论：blogger
-  - 删除评论：admin
-  - 查找某个博客评论：所有人
-- 点赞系统
-  - 点赞/取消点赞：blogger
-
-### 各种场景下返回的JSON
-
-- 删除博客/用户
-
-  - 请求成功&参数合法&删除成功
-
-  ```json
-  {
-      "code": 200,
-      "msg": "success",
-      "data": {
-          1
-      }
-  }
-  ```
-
-  - 请求成功&参数合法&数据库删除失败
-
-  ```json
-  {
-      "code": 200,
-      "msg": "success",
-      "data": {
-          0
-      }
-  }
-  ```
-
-- 新增/更新 博客/用户
-
-  ```json
-  成功：
-  {
-      "code": 200,
-      "msg": "success",
-      "data": {
-          返回博客/用户实体
-      }
-  }
-  失败：属于下方【请求成功但参数非法】的情况
-  ```
-
-- 登录
-
-  - 登录成功
-
-  ```json
-  {
-      "code": 200,
-      "msg": "success",
-      "data": {
-          "LOGIN_SUCCESS"
-      }
-  }
-  ```
-
-  - 登录参数非法
-
-  ```json
-  属于下方【请求成功但参数非法】的情况
-  ```
-
-  - 登录参数合法&登陆失败
-
-  ```json
-  {
-      "code": 400,
-      "msg": "LOGIN_FAILED",
-      "data": {
-          "null"
-      }
-  }
-  ```
-
-- 登出
-
-  - 成功登出
-
-  ```json
-  {
-      "code": 200,
-      "msg": "success",
-      "data": {
-          "LOGOUT_SUCCESS"
-      }
-  }
-  ```
-
-  - 多次登出 ：属于【未登录访问需授权资源】的情况
-
-  ```json
-  {
-      "code": 403,
-      "msg": "FORBIDDEN",
-      "data": {
-          null
-      }
-  }
-  ```
-
-- 注册
-
-  - 注册成功
-
-  ```json
-  {
-      "code": 200,
-      "msg": "success",
-      "data": {
-          USER实体
-      }
-  }
-  ```
-
-  - 注册失败
-
-  ```json
-  属于下方【请求成功但参数非法】的情况
-  ```
-
-### 所有可能的json
-
-- 请求成功并且返回数据
-
-```json
-{
-    "code": 200,
-    "msg": "success",
-    "data": {
-        ...
-    }
-}
-```
-
-- 请求成功但数据为空
-
-```json
-{
-    "code": 200,
-    "msg": "success",
-    "data": {
-        null
-    }
-}
-```
-
-- 请求成功但参数非法
-
-```json
-{
-    "code": 400,
-    "msg": "BAD_PARAM",
-    "data": {
-        null
-    }
-}
-```
-
-- 未授权请求需授权资源
-
-```json
-{
-    "code": 401,
-    "msg": "UNAUTHORIZED",
-    "data": {
-        null
-    }
-}
-```
-
-
-
-### `/` 下的API【已更新】
+### `/` 下的API【已更新】【权限已更新】
 
 定义在 `src/main/java/icu/shishc/controller/LoginController.java` 中。
 
@@ -197,12 +8,11 @@
 
   > 权限级别：anon所有人
 
-  用户登录
+  用户登录  loginDTO： username(String),  password(String)
 
-  | name             | dscp   |
-  | ---------------- | ------ |
-  | username: String | 用户名 |
-  | pwd: String      | 密码   |
+  | name     | dscp     |
+  | -------- | -------- |
+  | loginDTO | 登录参数 |
 
 - `GET logout`
 
@@ -226,42 +36,16 @@
 
   > 权限级别：所有人
 
-  注册用户
+  注册用户  参数User user 【下方表格是必填的字段】
   
-  | name               | dscp                                               |
-  | ------------------ | -------------------------------------------------- |
-  | username: String   | 用户名                                             |
-  | pwd: String        | 密码                                               |
-  | userIdentity: Enum | 用户身份【默认是blogger】【BLOGGER：0， ADMIN：1】 |
-  | age: int           | 年龄                                               |
-  | gender: String     | 性别                                               |
-  | email: String      | 邮箱                                               |
+  | name               | dscp                                                         |
+  | ------------------ | ------------------------------------------------------------ |
+  | username: String   | 用户名                                                       |
+  | pwd: String        | 密码                                                         |
+  | userIdentity: Enum | 用户身份【默认是blogger】【BLOGGER：0， ADMIN：1】【不必填】 |
+  | email: String      | 邮箱                                                         |
 
-定义在 `src/main/java/icu/shishc/controller/MyErrorController.java` 中。
-
-- `error`
-
-### `/test/` 下的API  【已更新】
-
-定义在 `src/main/java/icu/shishc/controller/MyTestController.java` 中。
-
-- `GET /test/returnString` 	
-
-  > 返回一个字符串
-
-- `GET /test/testString(s: string)`    
-
-  > 接收一个字符串
-
-- `GET /test/testBlog`   
-
-  > 返回一个Blog
-
-- `GET /test/test404`  
-
-  > 返回一个JSON(404, "hello404");
-
-### `/blogs/` 下的API  【已更新】
+### `/blogs/` 下的API  【已更新】【权限已更新】
 
 定义在 `src/main/java/icu/shishc/controller/BlogController.java` 中。
 
@@ -271,10 +55,10 @@
   
   获取博客广场
   
-  | name      | description           |
-  | --------- | --------------------- |
-  | page: int | 分页页码，default = 1 |
-  | size: int | 分页大小，default = 5 |
+  | name      | description            |
+  | --------- | ---------------------- |
+  | page: int | 分页页码，default = 1  |
+  | size: int | 分页大小，default = 10 |
   
   **Response:**
   
@@ -288,7 +72,7 @@
   }
   ```
   
-- `GET /blogs/u/{userId}`
+- `GET /blogs/u/blog`
   
   > 权限级别：anon
   
@@ -297,10 +81,10 @@
   | name         | description |
   | ------------ | ----------- |
   | page: int    | default = 1 |
-  | size: int    | default = 5 |
-  | userId: int | 用户ID      |
+  | size: int    | default = 10 |
+  | userId: long | 用户ID      |
   
-- `GET /blogs/{title}`
+- `GET /blogs/title`
   
   > 权限级别：anon
   
@@ -310,20 +94,17 @@
   | ------------- | -------- |
   | title: string | 博客标题 |
   
-- `GET /blogs/u/{userId}/{status}`
+- `GET /blogs/id`
   
   > 权限级别：anon
   
-  获取某一用户的某种状态的博客
+  通过id查找博客
   
-  | name         | dscp                                 |
-  | ------------ | ------------------------------------ |
-  | page: int    | default = 1                          |
-  | size: int    | default = 5                          |
-  | userId: long | 用户ID                               |
-  | status: int  | 0: PUBLIC,  1:PRIVATE,  ELSE:ILLEGAL |
+  | name      | dscp   |
+  | --------- | ------ |
+  | bid: long | 博客id |
   
-- `GET /blogs/u/{userId}/{bid}/previous`
+- `GET /blogs/u/id/previous`
   
   > 权限级别：anon
   
@@ -334,7 +115,7 @@
   | bid    | 博客ID |
   | userId | 用户ID |
   
-- `GET /blogs/u/{userId}/{bid}/next`
+- `GET /blogs/u/id/next`
   
   > 权限级别：anon
   
@@ -347,31 +128,29 @@
   
 - `POST /blogs/blog`
   
-  > 权限级别：authc
+  > 权限级别：authc[认证级别]
   >
   > 这个接口的参数是一个实体Blog，下面是字段具体含义
   
   发布一篇博客
   
-  | name            | dscp                            |
-  | --------------- | ------------------------------- |
-  | userId: long    | 博客所属的用户ID                |
-  | title: String   | 博客标题                        |
-  | content: String | 博客内容                        |
-  | blogStatus      | 博客状态? "PUBLIC" \| "PRIVATE" |
+  | name            | dscp             |
+  | --------------- | ---------------- |
+  | userId: long    | 博客所属的用户ID |
+  | title: String   | 博客标题         |
+  | content: String | 博客内容         |
   
 - `POST /blogs/blog`
   更新一篇博客
 
   > 这个接口的参数是一个实体Blog，下面是字段具体含义
 
-  | name            | dscp                            |
-  | --------------- | ------------------------------- |
-  | bid: long       | 要修改的博客id                  |
-  | title: String   | 博客标题                        |
-  | content: String | 博客内容                        |
-  | blogStatus      | 博客状态? "PUBLIC" \| "PRIVATE" |
-
+  | name            | dscp           |
+  | --------------- | -------------- |
+  | bid: long       | 要修改的博客id |
+  | title: String   | 博客标题       |
+  | content: String | 博客内容       |
+  
 - `GET /blogs/blog`
   删除一篇博客
 
@@ -379,11 +158,11 @@
   | ---- | -------------- |
   | bid  | 要删除的博客id |
 
-### `/users/` 下的API【已更新】
+### `/users/` 下的API【已更新】【权限已更新】
 
 定义在 `src/main/java/icu/shishc/controller/UserController.java` 中。
 
-- `GET /users/{username}`
+- `GET /users/username`
 
   用户名查找用户
 
@@ -399,8 +178,8 @@
   | ---------------- | ---------------------------------------------- |
   | userId: Long     | 用户id【数据库中永远不变】，用来查找用户的字段 |
   | username: String | 修改后的用户名                                 |
-  | age: int         | 修改后的年龄                                   |
-  | gender: String   | 修改后的性别                                   |
+  | usersite: String | 修改后的个人网页                               |
+  | avatar           | 修改后的头像                                   |
   | email: String    | 修改后的邮箱                                   |
   
 - `DELETE /users/user`
@@ -429,7 +208,111 @@
   | userId: Long        | 修改密码用户id |
   | newPassword: String | 新密码         |
 
-### `/comments/` 下的API【已更新】
+### `/attentions/`下的API【已更新】(用户间的关注)
+
+定义在`src/main/java/icu/shishc/controller/AttentionController.java`中。
+
+- `POST /attentions/attention`
+
+  新增一个关注
+
+  > 权限级别：authc
+
+  | name         | dscp     |
+  | ------------ | -------- |
+  | uid : long   | 关注者id |
+  | uided : long | 被关注id |
+
+- `DELETE /attentions/attention`
+
+  取消一个关注
+
+  > 权限级别：authc
+
+  | name  | dscp       |
+  | ----- | ---------- |
+  | uid   | 关注者id   |
+  | uided | 被取关的id |
+
+- `GET /attentions/attention`
+
+  是否关注
+
+  > 权限级别：authc
+
+  | name         | dscp     |
+  | ------------ | -------- |
+  | uid : long   | 关注者id |
+  | uided : long | 被关注id |
+
+- `GET /attentions/u/attention`
+
+  获取他的关注
+
+  > 权限级别：authc
+
+  | name       | dscp                |
+  | ---------- | ------------------- |
+  | page : int | 第几页 default = 1  |
+  | size : int | 页大小 default = 20 |
+  | uid : long | 当前用户id          |
+
+- `GET /attentions/u/attentioned`
+
+  获取他的粉丝
+
+  | name       | dscp                |
+  | ---------- | ------------------- |
+  | page : int | 第几页 default = 1  |
+  | size : int | 页大小 default = 20 |
+  | uid : long | 当前用户id          |
+
+### `/collections/`下的API【已更新】(用户的收藏夹)
+
+- `GET /collections/collection`
+
+  判断用户是否已经收藏了该博客
+
+  | name | dscp   |
+  | ---- | ------ |
+  | uid  | 用户id |
+  | bid  | 博客id |
+
+- `POST /collections/collection`
+
+  新增一个收藏
+
+  > 权限等级：authc
+
+  | name | dscp           |
+  | ---- | -------------- |
+  | uid  | 用户id         |
+  | bid  | 被收藏的博客id |
+
+- `DELETE /collections/collection`
+
+  删除一个收藏
+
+  > 权限等级：authc
+
+  | name | dscp   |
+  | ---- | ------ |
+  | uid  | 用户id |
+  | bid  | 博客id |
+
+- `GET /collections/u`
+
+  获取用户的收藏夹
+
+  > 权限等级：authc
+
+  | name | dscp   |
+  | ---- | ------ |
+  | page | 当前页 |
+  | size | 页大小 |
+  | uid  | 用户id |
+
+### `/comments/` 下的API【】
 
 定义在 `src/main/java/icu/shishc/controller/CommentController.java` 中。
 
@@ -466,7 +349,7 @@
   | --------- | -------------- |
   | cid: Long | 待删除的评论id |
 
-### /likes/下的API【已更新】
+### /likes/下的API【】
 
 定义在`src/main/java/icu/shishc/controller/LikeController.java`中。
 
