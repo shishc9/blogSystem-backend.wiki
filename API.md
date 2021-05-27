@@ -184,7 +184,7 @@
   
 - `DELETE /users/user`
 
-  删除用户
+  删除用户【删除一个用户，会删除用户的所有数据同时更新所有与这个用户有关的表和字段】
 
   | name         | dscp           |
   | ------------ | -------------- |
@@ -208,7 +208,7 @@
   | userId: Long        | 修改密码用户id |
   | newPassword: String | 新密码         |
 
-### `/attentions/`下的API【已更新】(用户间的关注)
+### `/attentions/`下的API【已更新】(用户间的关注)【权限已更新】
 
 定义在`src/main/java/icu/shishc/controller/AttentionController.java`中。
 
@@ -267,7 +267,7 @@
   | size : int | 页大小 default = 20 |
   | uid : long | 当前用户id          |
 
-### `/collections/`下的API【已更新】(用户的收藏夹)
+### `/collections/`下的API【已更新】(用户的收藏夹)【权限已更新】
 
 - `GET /collections/collection`
 
@@ -312,11 +312,11 @@
   | size | 页大小 |
   | uid  | 用户id |
 
-### `/comments/` 下的API【】
+### `/comments/` 下的API【已更新】【权限已更新】
 
 定义在 `src/main/java/icu/shishc/controller/CommentController.java` 中。
 
-- `GET /comments/{bid}`
+- `GET /comments/b`
 
   > 权限级别：所有人
 
@@ -349,7 +349,7 @@
   | --------- | -------------- |
   | cid: Long | 待删除的评论id |
 
-### /likes/下的API【】
+### /likes/下的API【已更新】【权限已更新】
 
 定义在`src/main/java/icu/shishc/controller/LikeController.java`中。
 
@@ -375,4 +375,13 @@
   | bid: Long | 取消点赞的博客id |
   | uid: Long | 用户id           |
 
-  
+- `GET /likes/like`
+
+  > 权限级别：blogger
+
+  是否点赞
+
+  | name      | dscp   |
+  | --------- | ------ |
+  | bid: Long | 博客id |
+  | uid: Long | 用户id |
