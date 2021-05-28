@@ -55,6 +55,10 @@ public class User implements Serializable {
      * 关注他的
      */
     private Integer followed;
+    /**
+     * 标记用户是否被注销
+     */
+    private Integer isDelete;
 
     private Date gmtCreate;
     private Date gmtLastLogin;
@@ -100,6 +104,10 @@ public class Blog implements Serializable {
      * 收藏数
      */
     private Integer collectionNum;
+    /**
+     * 标记博客是否已经删除
+     */
+    private Integer isDelete;
 
     private Date gmtCreate;
     private Date gmtModified;
@@ -131,7 +139,7 @@ public class UserDTO {
     Integer likeCount;
     Integer following;
     Integer followed;
-
+    Integer isDelete;
 
     public UserDTO(User user) {
         this.userId = user.getUserId();
@@ -145,6 +153,7 @@ public class UserDTO {
         this.likeCount = user.getLikeCount();
         this.following = user.getFollowing();
         this.followed = user.getFollowed();
+        this.isDelete = user.getIsDelete();
     }
 }
 ```

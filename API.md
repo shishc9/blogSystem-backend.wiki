@@ -8,7 +8,7 @@
 
   > 权限级别：anon所有人
 
-  用户登录  loginDTO： username(String),  password(String)
+  用户登录  loginDTO： username(String),  password(String)。如果要登录用户已经注销，则不能进行登录。
 
   | name     | dscp     |
   | -------- | -------- |
@@ -145,18 +145,20 @@
 
   > 这个接口的参数是一个实体Blog，下面是字段具体含义
 
-  | name            | dscp           |
-  | --------------- | -------------- |
-  | bid: long       | 要修改的博客id |
-  | title: String   | 博客标题       |
-  | content: String | 博客内容       |
+  | name            | dscp                                 |
+  | --------------- | ------------------------------------ |
+  | bid: long       | 要修改的博客id                       |
+  | title: String   | 博客标题                             |
+  | currentUserid   | 当前用户id，必须与博客所属用户id一致 |
+  | content: String | 博客内容                             |
   
 - `GET /blogs/blog`
   删除一篇博客
 
-  | name | dscp           |
-  | ---- | -------------- |
-  | bid  | 要删除的博客id |
+  | name          | dscp                                 |
+  | ------------- | ------------------------------------ |
+  | bid           | 要删除的博客id                       |
+  | currentUserid | 当前用户id，必须与博客所属用户id一致 |
 
 ### `/users/` 下的API【已更新】【权限已更新】
 
