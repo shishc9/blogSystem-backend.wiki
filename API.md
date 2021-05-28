@@ -153,7 +153,7 @@
   | currentUserid   | 当前用户id，必须与博客所属用户id一致 |
   | content: String | 博客内容                             |
   
-- `GET /blogs/blog`
+- `DELETE /blogs/blog`
   删除一篇博客
 
   | name          | dscp                                 |
