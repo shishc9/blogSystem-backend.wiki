@@ -148,9 +148,9 @@
 
   | name            | dscp                                 |
   | --------------- | ------------------------------------ |
+  | uid             | 当前用户id，必须与博客所属用户id一致 |
   | bid: long       | 要修改的博客id                       |
   | title: String   | 博客标题                             |
-  | currentUserid   | 当前用户id，必须与博客所属用户id一致 |
   | content: String | 博客内容                             |
   
 - `DELETE /blogs/blog`
@@ -159,7 +159,7 @@
   | name          | dscp                                 |
   | ------------- | ------------------------------------ |
   | bid           | 要删除的博客id                       |
-  | currentUserid | 当前用户id，必须与博客所属用户id一致 |
+  | uid           | 当前用户id，必须与博客所属用户id一致 |
 
 ### `/users/` 下的API【已更新】【权限已更新】
 
