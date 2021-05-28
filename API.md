@@ -8,11 +8,12 @@
 
   > 权限级别：anon所有人
 
-  用户登录  loginDTO： username(String),  password(String)。如果要登录用户已经注销，则不能进行登录。
+  用户登录。如果要登录用户已经注销，则不能进行登录。
 
   | name     | dscp     |
   | -------- | -------- |
-  | loginDTO | 登录参数 |
+  | username: string | 登录参数 |
+  | pwd: string | 密码 |
 
 - `GET logout`
 
@@ -41,7 +42,7 @@
   | name               | dscp                                                         |
   | ------------------ | ------------------------------------------------------------ |
   | username: String   | 用户名                                                       |
-  | pwd: String        | 密码                                                         |
+  | password: String        | 密码                                                         |
   | userIdentity: Enum | 用户身份【默认是blogger】【BLOGGER：0， ADMIN：1】【不必填】 |
   | email: String      | 邮箱                                                         |
 
